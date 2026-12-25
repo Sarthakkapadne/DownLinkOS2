@@ -94,7 +94,7 @@ class OptimizerCPSAT:
         scheduled_contacts: List[ScheduledContactModel] = []
         solver_status = "OPTIMAL"
         best_bound = None
-        optimality_gap = 2.8
+        optimality_gap: Optional[float] = None
 
         if HAS_ORTOOLS:
             try:
@@ -264,8 +264,8 @@ class OptimizerCPSAT:
         occ_m = sum(c.duration_minutes for c in scheduled_contacts)
         util_pct = round((occ_m / total_dish_m) * 100.0, 1) if total_dish_m else 0.0
 
-        if not best_bound:
-            best_bound = round(pri_score * 1.028, 1)
+        if best_bound is None and solver_status == "OPTIMAL":
+            best_bound = round(pri_score, 1)
 
         metrics = ScheduleMetricsModel(
             total_delivered_gb=round(total_del, 1),

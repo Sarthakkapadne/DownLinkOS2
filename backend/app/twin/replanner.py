@@ -100,7 +100,7 @@ class ReactiveReplanner:
                 passes_dropped += 1
                 churn_count += 1
 
-        elapsed_ms = round((time.perf_counter() - start_time) * 1000.0 + 42.0, 1)
+        elapsed_ms = round((time.perf_counter() - start_time) * 1000.0, 1)
 
         initial_score = sum(c.delivered_volume_gb * c.priority for c in original_schedule) or 1.0
         repaired_score = sum(c.delivered_volume_gb * c.priority for c in updated_schedule)
